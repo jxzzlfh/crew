@@ -80,18 +80,25 @@ flowchart LR
 
 ## 5. 安装
 
-这套 skill 已经放在 `~/.agents/skills/`（`crew-*` 共 15 个文件夹）。
-
-- 工具读 `~/.agents/skills`：直接可用。
-- 想让 Claude Code / Codex 也能用：
+**从 GitHub 一行安装（推荐）**：
 
 ```bash
-bash ~/.agents/skills/crew-hub/scripts/install.sh            # 软链接到 ~/.claude/skills 和 ~/.codex/skills
-bash ~/.agents/skills/crew-hub/scripts/install.sh --copy     # 或复制
-bash ~/.agents/skills/crew-hub/scripts/install.sh --list     # 查看安装情况
-bash ~/.agents/skills/crew-hub/scripts/install.sh --uninstall
+curl -fsSL https://raw.githubusercontent.com/jxzzlfh/crew/main/install.sh | bash
 ```
-脚本**不会覆盖**已有目录。
+仓库：<https://github.com/jxzzlfh/crew>。会克隆到 `~/.crew`，并把 15 个 `crew-*` 软链接到 `~/.agents/skills`（以及已存在的 `~/.claude/skills`、`~/.codex/skills`）；不会覆盖已有目录。更新：`git -C ~/.crew pull --ff-only`。
+
+**或先 clone 再装**：
+
+```bash
+git clone https://github.com/jxzzlfh/crew.git ~/.crew
+bash ~/.crew/install.sh [--copy | --target DIR | --list | --uninstall | --dry-run]
+```
+
+**已在本机 `~/.agents/skills/`**（本套的制作位置）：直接可用；想让 Claude Code / Codex 也能用：
+
+```bash
+bash ~/.agents/skills/crew-hub/scripts/install.sh
+```
 - 其他工具：把 15 个 `crew-*` 文件夹复制到该工具的 skills 目录，或在对话里说“请读取 /路径/crew-hub/SKILL.md 并按它工作”。
 
 ---
