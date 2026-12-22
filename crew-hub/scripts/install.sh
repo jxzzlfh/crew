@@ -2,7 +2,7 @@
 # AI班底 · 安装脚本：把 crew-* 这套 skill 链接（或复制）到其他 AI 工具的 skills 目录
 #
 # 用法：
-#   bash install.sh                      # 默认：软链接到 ~/.agents/skills、~/.claude/skills、~/.codex/skills（目录存在才装；都不存在则新建 ~/.agents/skills）
+#   bash install.sh                      # 默认：软链接到 ~/.agents/skills（没有就新建），以及已存在的 ~/.claude/skills、~/.codex/skills
 #   bash install.sh --copy               # 复制而不是软链接（想脱离源目录时用）
 #   bash install.sh --target DIR [...]   # 指定一个或多个目标目录（可重复）
 #   bash install.sh --list               # 只看有哪些 skill、装在了哪里
@@ -35,13 +35,11 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ ${#TARGETS[@]} -eq 0 ]]; then
-  for d in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.codex/skills"; do
+  # ~/.agents/skills 是通用位置，总是安装（不存在就新建）；Claude Code / Codex 目录存在才装
+  [[ "$ACTION" == "install" || -d "$HOME/.agents/skills" ]] && TARGETS+=("$HOME/.agents/skills")
+  for d in "$HOME/.claude/skills" "$HOME/.codex/skills"; do
     [[ -d "$d" ]] && TARGETS+=("$d")
   done
-  # 一个都没有：新装用户，默认建 ~/.agents/skills
-  if [[ ${#TARGETS[@]} -eq 0 && "$ACTION" == "install" ]]; then
-    TARGETS+=("$HOME/.agents/skills")
-  fi
 fi
 
 SKILLS=()
